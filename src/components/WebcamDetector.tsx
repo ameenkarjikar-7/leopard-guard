@@ -7,7 +7,7 @@ import {
   AlertTriangle,
   ShieldCheck,
   Usb,
-  UsbOff,
+  Unplug,
   Settings,
   Activity,
 } from "lucide-react";

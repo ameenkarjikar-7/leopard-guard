@@ -2,91 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @layer base {
   :root {
-    --background: 160 15% 6%;
+    --background: 220 20% 4%;
     --foreground: 60 10% 92%;
 
-    --card: 160 12% 10%;
+    --card: 220 16% 8%;
     --card-foreground: 60 10% 92%;
 
-    --popover: 160 12% 10%;
+    --popover: 220 16% 8%;
     --popover-foreground: 60 10% 92%;
 
-    --primary: 45 85% 55%;
-    --primary-foreground: 160 15% 6%;
+    --primary: 142 60% 50%;
+    --primary-foreground: 220 20% 4%;
 
-    --secondary: 160 10% 16%;
+    --secondary: 220 12% 14%;
     --secondary-foreground: 60 10% 85%;
 
-    --muted: 160 8% 14%;
-    --muted-foreground: 160 5% 50%;
+    --muted: 220 10% 12%;
+    --muted-foreground: 220 8% 48%;
 
-    --accent: 30 70% 50%;
-    --accent-foreground: 160 15% 6%;
+    --accent: 38 92% 55%;
+    --accent-foreground: 220 20% 4%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 60 10% 92%;
 
-    --border: 160 8% 18%;
-    --input: 160 8% 18%;
-    --ring: 45 85% 55%;
+    --border: 220 12% 16%;
+    --input: 220 12% 16%;
+    --ring: 142 60% 50%;
 
     --radius: 0.75rem;
 
-    --detection-safe: 145 60% 45%;
+    --detection-safe: 142 60% 50%;
     --detection-alert: 0 72% 55%;
-    --detection-scanning: 45 85% 55%;
+    --detection-scanning: 38 92% 55%;
+    --detection-warning: 38 92% 55%;
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --gradient-hero: linear-gradient(135deg, hsl(142 60% 50% / 0.15), hsl(38 92% 55% / 0.08));
+    --gradient-card: linear-gradient(180deg, hsl(220 16% 10%), hsl(220 16% 7%));
+    --gradient-alert: linear-gradient(135deg, hsl(0 72% 55% / 0.12), hsl(0 72% 55% / 0.03));
+    --gradient-safe: linear-gradient(135deg, hsl(142 60% 50% / 0.12), hsl(142 60% 50% / 0.03));
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --background: 220 20% 4%;
+    --foreground: 60 10% 92%;
+    --card: 220 16% 8%;
+    --card-foreground: 60 10% 92%;
+    --popover: 220 16% 8%;
+    --popover-foreground: 60 10% 92%;
+    --primary: 142 60% 50%;
+    --primary-foreground: 220 20% 4%;
+    --secondary: 220 12% 14%;
+    --secondary-foreground: 60 10% 85%;
+    --muted: 220 10% 12%;
+    --muted-foreground: 220 8% 48%;
+    --accent: 38 92% 55%;
+    --accent-foreground: 220 20% 4%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 60 10% 92%;
+    --border: 220 12% 16%;
+    --input: 220 12% 16%;
+    --ring: 142 60% 50%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -105,5 +97,71 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply rounded-xl border border-border p-4 relative overflow-hidden;
+    background: var(--gradient-card);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.4), transparent);
+  }
+
+  .scan-pulse {
+    animation: scanPulse 2s ease-in-out infinite;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px -3px hsl(var(--primary) / 0.3), 
+                0 0 30px -6px hsl(var(--primary) / 0.15);
+  }
+
+  .alert-glow {
+    box-shadow: 0 0 20px -3px hsl(var(--detection-alert) / 0.4),
+                0 0 40px -6px hsl(var(--detection-alert) / 0.2);
+  }
+
+  .glass-panel {
+    @apply rounded-xl border border-border backdrop-blur-md;
+    background: hsl(var(--card) / 0.8);
+  }
+}
+
+@keyframes scanPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scan-line-animation::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+  animation: scanLine 2s ease-in-out infinite;
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.5);
 }

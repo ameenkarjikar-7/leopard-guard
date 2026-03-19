@@ -1,1 +1,4 @@
 project_id = "gddbvlnxgxdepllibyxs"
+
+[functions.detect-leopard]
+verify_jwt = false

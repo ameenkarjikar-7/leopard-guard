@@ -4,7 +4,7 @@ import { toast } from "sonner";
 export type SerialStatus = "disconnected" | "connected" | "error";
 
 export const useArduinoSerial = () => {
-  const portRef = useRef<SerialPort | null>(null);
+  const portRef = useRef<any>(null);
   const writerRef = useRef<WritableStreamDefaultWriter<Uint8Array> | null>(null);
   const [status, setStatus] = useState<SerialStatus>("disconnected");
 

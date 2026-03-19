@@ -185,7 +185,7 @@ const WebcamDetector = () => {
             </Button>
           ) : (
             <Button variant="ghost" size="sm" onClick={arduino.disconnect}>
-              <UsbOff className="w-3.5 h-3.5 mr-1.5" />
+              <Unplug className="w-3.5 h-3.5 mr-1.5" />
               Disconnect
             </Button>
           )}

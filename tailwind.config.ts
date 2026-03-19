@@ -51,6 +51,7 @@ export default {
           safe: "hsl(var(--detection-safe))",
           alert: "hsl(var(--detection-alert))",
           scanning: "hsl(var(--detection-scanning))",
+          warning: "hsl(var(--detection-warning))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

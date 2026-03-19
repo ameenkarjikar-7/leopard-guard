@@ -47,6 +47,11 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        detection: {
+          safe: "hsl(var(--detection-safe))",
+          alert: "hsl(var(--detection-alert))",
+          scanning: "hsl(var(--detection-scanning))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

@@ -32,6 +32,9 @@ type Props = {
   onBuzzerTrigger?: (durationMs: number) => void;
 };
 
+const MAX_IMAGE_DIMENSION = 480;
+const JPEG_QUALITY = 0.5;
+
 const WebcamDetector = ({
   onResult,
   onLogUpdate,
@@ -81,12 +84,18 @@ const WebcamDetector = ({
     const video = videoRef.current;
     const canvas = canvasRef.current;
     if (!video || !canvas) return null;
-    canvas.width = video.videoWidth || 640;
-    canvas.height = video.videoHeight || 480;
+
+    // Downscale to reduce payload size
+    const vw = video.videoWidth || 640;
+    const vh = video.videoHeight || 480;
+    const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(vw, vh));
+    canvas.width = Math.round(vw * scale);
+    canvas.height = Math.round(vh * scale);
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
-    ctx.drawImage(video, 0, 0);
-    return canvas.toDataURL("image/jpeg", 0.7);
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", JPEG_QUALITY);
   }, []);
 
   const analyze = useCallback(async (): Promise<DetectionResult | null> => {
@@ -124,7 +133,8 @@ const WebcamDetector = ({
       }
       return res;
     } catch (e: any) {
-      toast.error(e.message || "Detection failed");
+      console.error("Detection error:", e);
+      toast.error(e.message || "Detection failed. Retrying...");
       return null;
     } finally {
       scanningRef.current = false;
@@ -159,7 +169,6 @@ const WebcamDetector = ({
 
   return (
     <div className="flex flex-col gap-4 w-full">
-      {/* Video Feed */}
       <div className={`relative w-full aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all duration-500 ${borderColor} bg-card`}>
         <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
         
@@ -192,7 +201,7 @@ const WebcamDetector = ({
         )}
 
         {result && isStreaming && (
-          <div className={`absolute bottom-3 left-3 right-3 glass-panel px-4 py-3 flex items-center gap-3`}>
+          <div className="absolute bottom-3 left-3 right-3 glass-panel px-4 py-3 flex items-center gap-3">
             {result.detected ? (
               <AlertTriangle className="w-5 h-5 text-[hsl(var(--detection-alert))] shrink-0" />
             ) : (
@@ -211,7 +220,6 @@ const WebcamDetector = ({
         <canvas ref={canvasRef} className="hidden" />
       </div>
 
-      {/* Controls */}
       <div className="flex flex-wrap items-center justify-center gap-3">
         {!isStreaming ? (
           <Button onClick={startCamera} size="lg" className="gap-2">

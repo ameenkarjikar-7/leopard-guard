@@ -32,16 +32,20 @@ const ControlPanel = ({
   const statusDot =
     arduinoStatus === "connected"
       ? "bg-[hsl(var(--detection-safe))]"
-      : arduinoStatus === "error"
-        ? "bg-[hsl(var(--detection-alert))]"
-        : "bg-muted-foreground";
+      : arduinoStatus === "connecting"
+        ? "bg-[hsl(var(--detection-scanning))] animate-pulse"
+        : arduinoStatus === "error"
+          ? "bg-[hsl(var(--detection-alert))]"
+          : "bg-muted-foreground";
 
   const statusLabel =
     arduinoStatus === "connected"
       ? "Connected"
-      : arduinoStatus === "error"
-        ? "Error"
-        : "Disconnected";
+      : arduinoStatus === "connecting"
+        ? "Connecting…"
+        : arduinoStatus === "error"
+          ? "Error"
+          : "Disconnected";
 
   return (
     <div className="stat-card space-y-4">
@@ -67,9 +71,9 @@ const ControlPanel = ({
           </div>
         </div>
         {arduinoStatus !== "connected" ? (
-          <Button variant="outline" size="sm" onClick={onConnect}>
+          <Button variant="outline" size="sm" onClick={onConnect} disabled={arduinoStatus === "connecting"}>
             <Usb className="w-3.5 h-3.5 mr-1.5" />
-            Connect
+            {arduinoStatus === "connecting" ? "Connecting…" : "Connect"}
           </Button>
         ) : (
           <Button variant="ghost" size="sm" onClick={onDisconnect}>

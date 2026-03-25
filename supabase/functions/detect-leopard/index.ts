@@ -50,7 +50,7 @@ serve(async (req) => {
             messages: [
               {
                 role: "system",
-                content: `You are a leopard detection specialist. Determine if there is a leopard (Panthera pardus) in the image. Respond ONLY with valid JSON: {"detected": true/false, "confidence": 0-100, "description": "brief description"}. Report detected as true ONLY for leopards (including snow leopard, clouded leopard, African leopard). Cheetahs, jaguars, tigers are NOT leopards.`,
+                content: `You are a leopard detection specialist. Determine if there is a leopard (Panthera pardus) in the image. Respond ONLY with valid JSON: {"detected": true/false, "confidence": 0-100, "description": "Leopard Detected" or "Area Clear"}. Report detected as true ONLY for leopards. If detected, description MUST be "Leopard Detected". If not detected, description MUST be "Area Clear". No other descriptions allowed.`,
               },
               {
                 role: "user",

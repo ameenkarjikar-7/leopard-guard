@@ -77,6 +77,23 @@ const CallAlertPanel = ({
         warning (English, Hindi, Marathi) will be played.
       </p>
 
+      {/* SMS toggle */}
+      <div className="flex items-center justify-between p-2 rounded-md bg-muted/40 border border-border">
+        <div className="flex items-center gap-2">
+          <MessageSquare className="w-4 h-4 text-primary" />
+          <span className="text-xs font-medium text-foreground">SMS Alerts</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground">
+            {smsAlertsEnabled ? "On" : "Off"}
+          </span>
+          <Switch
+            checked={smsAlertsEnabled}
+            onCheckedChange={setSmsAlertsEnabled}
+          />
+        </div>
+      </div>
+
       {/* Add number */}
       <div className="flex gap-2">
         <Input

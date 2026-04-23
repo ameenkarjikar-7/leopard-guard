@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Phone, PhoneCall, Plus, Trash2, PhoneOff } from "lucide-react";
+import { Phone, PhoneCall, Plus, Trash2, PhoneOff, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -12,6 +12,10 @@ type Props = {
   setCallAlertsEnabled: (v: boolean) => void;
   onTestCall: () => void;
   isCalling: boolean;
+  smsAlertsEnabled: boolean;
+  setSmsAlertsEnabled: (v: boolean) => void;
+  onTestSms: () => void;
+  isSendingSms: boolean;
 };
 
 const E164_REGEX = /^\+[1-9]\d{6,14}$/;
@@ -23,6 +27,10 @@ const CallAlertPanel = ({
   setCallAlertsEnabled,
   onTestCall,
   isCalling,
+  smsAlertsEnabled,
+  setSmsAlertsEnabled,
+  onTestSms,
+  isSendingSms,
 }: Props) => {
   const [newNumber, setNewNumber] = useState("");
 

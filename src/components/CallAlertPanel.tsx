@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Phone, PhoneCall, Plus, Trash2, PhoneOff } from "lucide-react";
+import { Phone, PhoneCall, Plus, Trash2, PhoneOff, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -12,6 +12,10 @@ type Props = {
   setCallAlertsEnabled: (v: boolean) => void;
   onTestCall: () => void;
   isCalling: boolean;
+  smsAlertsEnabled: boolean;
+  setSmsAlertsEnabled: (v: boolean) => void;
+  onTestSms: () => void;
+  isSendingSms: boolean;
 };
 
 const E164_REGEX = /^\+[1-9]\d{6,14}$/;
@@ -23,6 +27,10 @@ const CallAlertPanel = ({
   setCallAlertsEnabled,
   onTestCall,
   isCalling,
+  smsAlertsEnabled,
+  setSmsAlertsEnabled,
+  onTestSms,
+  isSendingSms,
 }: Props) => {
   const [newNumber, setNewNumber] = useState("");
 
@@ -68,6 +76,23 @@ const CallAlertPanel = ({
         Auto-call these numbers when a leopard is detected. A multilingual
         warning (English, Hindi, Marathi) will be played.
       </p>
+
+      {/* SMS toggle */}
+      <div className="flex items-center justify-between p-2 rounded-md bg-muted/40 border border-border">
+        <div className="flex items-center gap-2">
+          <MessageSquare className="w-4 h-4 text-primary" />
+          <span className="text-xs font-medium text-foreground">SMS Alerts</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground">
+            {smsAlertsEnabled ? "On" : "Off"}
+          </span>
+          <Switch
+            checked={smsAlertsEnabled}
+            onCheckedChange={setSmsAlertsEnabled}
+          />
+        </div>
+      </div>
 
       {/* Add number */}
       <div className="flex gap-2">
@@ -127,6 +152,17 @@ const CallAlertPanel = ({
       >
         <PhoneCall className="w-3.5 h-3.5 mr-1.5" />
         {isCalling ? "Calling…" : "Send Test Call"}
+      </Button>
+
+      <Button
+        onClick={onTestSms}
+        disabled={isSendingSms || phoneNumbers.length === 0}
+        variant="outline"
+        size="sm"
+        className="w-full"
+      >
+        <MessageSquare className="w-3.5 h-3.5 mr-1.5" />
+        {isSendingSms ? "Sending…" : "Send Test SMS"}
       </Button>
     </div>
   );

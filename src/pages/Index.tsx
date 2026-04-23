@@ -14,6 +14,7 @@ import ControlPanel from "@/components/ControlPanel";
 import CallAlertPanel from "@/components/CallAlertPanel";
 import { useArduinoSerial } from "@/hooks/useArduinoSerial";
 import { useCallAlert } from "@/hooks/useCallAlert";
+import { useSmsAlert } from "@/hooks/useSmsAlert";
 import type { DetectionResult, LogEntry } from "@/components/WebcamDetector";
 
 const Index = () => {
@@ -31,9 +32,11 @@ const Index = () => {
 
   const arduino = useArduinoSerial();
   const { triggerCall, isCalling } = useCallAlert();
+  const { triggerSms, isSending: isSendingSms } = useSmsAlert();
 
   const [phoneNumbers, setPhoneNumbers] = useState<string[]>([]);
   const [callAlertsEnabled, setCallAlertsEnabled] = useState(true);
+  const [smsAlertsEnabled, setSmsAlertsEnabled] = useState(true);
 
   const handleResult = useCallback((result: DetectionResult) => {
     setTotalScans((c) => c + 1);
@@ -59,19 +62,31 @@ const Index = () => {
   );
 
   const handleCallTrigger = useCallback(() => {
-    if (!callAlertsEnabled) return;
     if (phoneNumbers.length === 0) return;
-    // Respect cooldown so we don't spam calls; reuse user-configured cooldown
-    triggerCall(phoneNumbers, {
-      respectCooldown: true,
-      cooldownSec: Math.max(cooldownTime, 30),
-      silent: true,
-    });
-  }, [callAlertsEnabled, phoneNumbers, triggerCall, cooldownTime]);
+    const cooldownSec = Math.max(cooldownTime, 30);
+    if (callAlertsEnabled) {
+      triggerCall(phoneNumbers, {
+        respectCooldown: true,
+        cooldownSec,
+        silent: true,
+      });
+    }
+    if (smsAlertsEnabled) {
+      triggerSms(phoneNumbers, {
+        respectCooldown: true,
+        cooldownSec,
+        silent: true,
+      });
+    }
+  }, [callAlertsEnabled, smsAlertsEnabled, phoneNumbers, triggerCall, triggerSms, cooldownTime]);
 
   const handleTestCall = useCallback(() => {
     triggerCall(phoneNumbers);
   }, [phoneNumbers, triggerCall]);
+
+  const handleTestSms = useCallback(() => {
+    triggerSms(phoneNumbers);
+  }, [phoneNumbers, triggerSms]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -159,6 +174,10 @@ const Index = () => {
               setCallAlertsEnabled={setCallAlertsEnabled}
               onTestCall={handleTestCall}
               isCalling={isCalling}
+              smsAlertsEnabled={smsAlertsEnabled}
+              setSmsAlertsEnabled={setSmsAlertsEnabled}
+              onTestSms={handleTestSms}
+              isSendingSms={isSendingSms}
             />
           </div>
         </div>

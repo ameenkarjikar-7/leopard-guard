@@ -61,7 +61,7 @@ const Index = () => {
     [arduino]
   );
 
-  const handleCallTrigger = useCallback(() => {
+  const handleCallTrigger = useCallback((frameUrl?: string) => {
     if (phoneNumbers.length === 0) return;
     const cooldownSec = Math.max(cooldownTime, 30);
     if (callAlertsEnabled) {
@@ -72,10 +72,16 @@ const Index = () => {
       });
     }
     if (smsAlertsEnabled) {
+      const baseMsg =
+        "WARNING ALERT - Leopard detected in your area. Stay safe, remain indoors and avoid going outside.";
+      const message = frameUrl
+        ? `${baseMsg} Snapshot: ${frameUrl} - LeopardGuard AI`
+        : `${baseMsg} - LeopardGuard AI`;
       triggerSms(phoneNumbers, {
         respectCooldown: true,
         cooldownSec,
         silent: true,
+        message,
       });
     }
   }, [callAlertsEnabled, smsAlertsEnabled, phoneNumbers, triggerCall, triggerSms, cooldownTime]);

@@ -30,7 +30,7 @@ type Props = {
   buzzerDuration: number;
   cooldownTime: number;
   onBuzzerTrigger?: (durationMs: number) => void;
-  onCallTrigger?: () => void;
+  onCallTrigger?: (frameUrl?: string) => void;
 };
 
 const MAX_IMAGE_DIMENSION = 480;
@@ -100,6 +100,35 @@ const WebcamDetector = ({
     return canvas.toDataURL("image/jpeg", JPEG_QUALITY);
   }, []);
 
+  const captureFrameBlob = useCallback((): Promise<Blob | null> => {
+    return new Promise((resolve) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return resolve(null);
+      // Reuse the canvas already populated by captureFrame (slightly higher quality for SMS)
+      canvas.toBlob((b) => resolve(b), "image/jpeg", 0.7);
+    });
+  }, []);
+
+  const uploadDetectionFrame = useCallback(async (): Promise<string | undefined> => {
+    try {
+      const blob = await captureFrameBlob();
+      if (!blob) return undefined;
+      const filename = `${crypto.randomUUID()}.jpg`;
+      const { error } = await supabase.storage
+        .from("detection-frames")
+        .upload(filename, blob, { contentType: "image/jpeg", upsert: false });
+      if (error) {
+        console.error("Frame upload failed:", error);
+        return undefined;
+      }
+      const { data } = supabase.storage.from("detection-frames").getPublicUrl(filename);
+      return data?.publicUrl;
+    } catch (e) {
+      console.error("Frame upload error:", e);
+      return undefined;
+    }
+  }, [captureFrameBlob]);
+
   const analyze = useCallback(async (): Promise<DetectionResult | null> => {
     if (scanningRef.current) return null;
     const frame = captureFrame();
@@ -127,8 +156,10 @@ const WebcamDetector = ({
         toast.warning("🐆 Leopard detected!", { duration: 5000 });
         if (!cooldownRef.current) {
           onBuzzerTrigger?.(buzzerDuration);
-          // Fire call alert in parallel with buzzer (non-blocking)
-          onCallTrigger?.();
+          // Upload snapshot then fire call/SMS alert (non-blocking)
+          uploadDetectionFrame().then((frameUrl) => {
+            onCallTrigger?.(frameUrl);
+          });
           cooldownRef.current = true;
           setTimeout(() => {
             cooldownRef.current = false;
@@ -144,7 +175,7 @@ const WebcamDetector = ({
       scanningRef.current = false;
       setIsScanning(false);
     }
-  }, [captureFrame, buzzerDuration, cooldownTime, detectionLog, onResult, onLogUpdate, onBuzzerTrigger, onCallTrigger]);
+  }, [captureFrame, buzzerDuration, cooldownTime, detectionLog, onResult, onLogUpdate, onBuzzerTrigger, onCallTrigger, uploadDetectionFrame]);
 
   useEffect(() => {
     continuousRef.current = continuous;

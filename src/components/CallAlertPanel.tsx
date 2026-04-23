@@ -153,6 +153,17 @@ const CallAlertPanel = ({
         <PhoneCall className="w-3.5 h-3.5 mr-1.5" />
         {isCalling ? "Calling…" : "Send Test Call"}
       </Button>
+
+      <Button
+        onClick={onTestSms}
+        disabled={isSendingSms || phoneNumbers.length === 0}
+        variant="outline"
+        size="sm"
+        className="w-full"
+      >
+        <MessageSquare className="w-3.5 h-3.5 mr-1.5" />
+        {isSendingSms ? "Sending…" : "Send Test SMS"}
+      </Button>
     </div>
   );
 };

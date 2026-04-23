@@ -30,6 +30,7 @@ type Props = {
   buzzerDuration: number;
   cooldownTime: number;
   onBuzzerTrigger?: (durationMs: number) => void;
+  onCallTrigger?: () => void;
 };
 
 const MAX_IMAGE_DIMENSION = 480;
@@ -42,6 +43,7 @@ const WebcamDetector = ({
   buzzerDuration,
   cooldownTime,
   onBuzzerTrigger,
+  onCallTrigger,
 }: Props) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -125,6 +127,8 @@ const WebcamDetector = ({
         toast.warning("🐆 Leopard detected!", { duration: 5000 });
         if (!cooldownRef.current) {
           onBuzzerTrigger?.(buzzerDuration);
+          // Fire call alert in parallel with buzzer (non-blocking)
+          onCallTrigger?.();
           cooldownRef.current = true;
           setTimeout(() => {
             cooldownRef.current = false;
@@ -140,7 +144,7 @@ const WebcamDetector = ({
       scanningRef.current = false;
       setIsScanning(false);
     }
-  }, [captureFrame, buzzerDuration, cooldownTime, detectionLog, onResult, onLogUpdate, onBuzzerTrigger]);
+  }, [captureFrame, buzzerDuration, cooldownTime, detectionLog, onResult, onLogUpdate, onBuzzerTrigger, onCallTrigger]);
 
   useEffect(() => {
     continuousRef.current = continuous;

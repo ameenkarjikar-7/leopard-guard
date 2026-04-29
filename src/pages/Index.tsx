@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
   ScanSearch,
   BookOpen,
-  Shield,
   Radio,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import { useArduinoSerial } from "@/hooks/useArduinoSerial";
 import { useCallAlert } from "@/hooks/useCallAlert";
 import { useSmsAlert } from "@/hooks/useSmsAlert";
 import type { DetectionResult, LogEntry } from "@/components/WebcamDetector";
+import logo from "@/assets/preda-shield-logo.jpeg";
 
 const Index = () => {
   const [totalScans, setTotalScans] = useState(0);
@@ -100,12 +100,10 @@ const Index = () => {
       <header className="border-b border-border sticky top-0 z-50 bg-background/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center glow-border">
-              <Shield className="w-4.5 h-4.5 text-primary" />
-            </div>
+            <img src={logo} alt="PREDA-SHIELD logo" className="w-9 h-9 rounded-xl object-cover" />
             <div>
               <h1 className="text-base font-bold tracking-tight leading-none">
-                LeopardGuard <span className="text-primary">AI</span>
+                PREDA-<span className="text-primary">SHIELD</span>
               </h1>
               <p className="text-[10px] text-muted-foreground tracking-wider uppercase mt-0.5">
                 Wildlife Detection & Alert System
@@ -194,13 +192,8 @@ const Index = () => {
 
       {/* Footer */}
       <footer className="border-t border-border mt-10">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-muted-foreground">
-            LeopardGuard AI — Final Year Project 2025–26
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Powered by Google Gemini AI • Arduino IoT
-          </p>
+        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-center gap-2">
+          <p className="text-xs text-muted-foreground">PREDA-SHIELD — Detect. Alert. Protect.</p>
         </div>
       </footer>
     </div>
